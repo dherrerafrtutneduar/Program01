@@ -4,68 +4,28 @@ class Program
 {
     static void Main(string[] args)
     {
-        Console.WriteLine("Ejemplos de uso de Console.ReadLine() en C#");
-        Console.WriteLine("------------------------------------------\n");
+       Console.WriteLine("--- SISTEMA DE REGISTRO DE USUARIO ---");
 
-        // 1) Leer una línea de texto básica
-        Console.Write("1) Ingresa tu nombre: ");
-        string nombre = Console.ReadLine() ?? string.Empty;
-        Console.WriteLine($"Hola, {nombre}!");
+            // 1. Entrada de Texto (Simple)
+            Console.Write("Por favor, ingresa tu nombre: ");
+            string nombre = Console.ReadLine();
 
-        // 2) Leer número y convertir con int.TryParse
-        Console.Write("2) Ingresa tu edad: ");
-        string edadTexto = Console.ReadLine() ?? string.Empty;
-        if (int.TryParse(edadTexto, out int edad))
-        {
-            Console.WriteLine($"Tienes {edad} años.");
-        }
-        else
-        {
-            Console.WriteLine("No ingresaste un número válido para la edad.");
-        }
+            // 2. Entrada de Números (Requiere Conversión)
+            Console.Write("Ingresa tu edad: ");
+            string edadTexto = Console.ReadLine();
+            int edad = int.Parse(edadTexto); // Convertimos el texto a número entero
 
-        // 3) Leer una lista de valores separados por comas
-        Console.Write("3) Ingresa tus colores favoritos (separados por coma): ");
-        string coloresTexto = Console.ReadLine() ?? string.Empty;
-        string[] colores = coloresTexto.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
-        Console.WriteLine("Tus colores:");
-        foreach (var c in colores)
-        {
-            Console.WriteLine($" - {c}");
-        }
+            // 3. Entrada de Decimales (Precios o Medidas)
+            Console.Write("Ingresa tu estatura (ejemplo: 1,75): ");
+            double estatura = double.Parse(Console.ReadLine()); // Conversión directa en una línea
 
-        // 4) Leer con un ciclo hasta valor de salida
-        Console.WriteLine("4) Escribe mensajes. Para terminar escribe 'salir'.");
-        while (true)
-        {
-            Console.Write("> ");
-            string linea = Console.ReadLine() ?? string.Empty;
-            if (linea.Equals("salir", StringComparison.OrdinalIgnoreCase))
-            {
-                break;
-            }
-            Console.WriteLine($"Has escrito: {linea}");
-        }
+            // 4. Mostrar los resultados procesados
+            Console.WriteLine("\n--- PERFIL CREADO ---");
+            Console.WriteLine("Nombre: " + nombre);
+            Console.WriteLine("Edad el próximo año: " + (edad + 1)); // Operación matemática
+            Console.WriteLine("Estatura: " + estatura + " metros");
 
-        // 5) Leer y procesar opciones simples
-        Console.WriteLine("5) Elige una opción: (a) Sumar, (b) Multiplicar");
-        Console.Write("Opción: ");
-        string opcion = (Console.ReadLine() ?? string.Empty).Trim().ToLower();
-
-        switch (opcion)
-        {
-            case "a":
-                Console.WriteLine("Has elegido sumar.");
-                break;
-            case "b":
-                Console.WriteLine("Has elegido multiplicar.");
-                break;
-            default:
-                Console.WriteLine("Opción inválida.");
-                break;
-        }
-
-        Console.WriteLine("\nFin de los ejemplos. Presiona Enter para salir...");
-        Console.ReadLine();
+            Console.WriteLine("\nPresiona ENTER para salir.");
+            Console.ReadLine();
     }
 }
